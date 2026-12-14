@@ -1,6 +1,71 @@
 @import "tailwindcss";
 @import "@fontsource-variable/jetbrains-mono";
 
+/* Lexend, self-hosted from src/assets/fonts. The browser only downloads the weights a page uses. */
+@font-face {
+  font-family: "Lexend";
+  src: url("./assets/fonts/Lexend-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("./assets/fonts/Lexend-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("./assets/fonts/Lexend-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("./assets/fonts/Lexend-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("./assets/fonts/Lexend-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("./assets/fonts/Lexend-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("./assets/fonts/Lexend-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("./assets/fonts/Lexend-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lexend";
+  src: url("./assets/fonts/Lexend-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Colors follow the system light/dark setting. One accent (indigo). */
 :root {
   --bg: #ffffff;
@@ -16,6 +81,9 @@
   --ok-soft: #ecfdf3;
   --bad: #b42318;
   --bad-soft: #fef3f2;
+  --glow-cyan: rgb(34 211 238 / 0.16);
+  --glow-violet: rgb(139 92 246 / 0.14);
+  --glow-pink: rgb(236 72 153 / 0.10);
   color-scheme: light dark;
 }
 
@@ -34,6 +102,9 @@
     --ok-soft: #10261a;
     --bad: #fda29b;
     --bad-soft: #2d1513;
+    --glow-cyan: rgb(34 211 238 / 0.18);
+    --glow-violet: rgb(168 85 247 / 0.24);
+    --glow-pink: rgb(236 72 153 / 0.14);
   }
 }
 
@@ -54,7 +125,7 @@
 }
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-sans: "Lexend", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -63,6 +134,23 @@
     background: var(--bg);
     color: var(--fg);
     -webkit-text-size-adjust: 100%;
+  }
+  /*
+   * Neon glow behind everything. A fixed layer (not background-attachment:
+   * fixed, which iOS ignores) so it stays put while text scrolls over it.
+   * Glows sit at the edges; the reading column stays close to plain bg.
+   */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(55rem 38rem at 0% 0%, var(--glow-cyan), transparent 65%),
+      radial-gradient(50rem 40rem at 100% 8%, var(--glow-violet), transparent 65%),
+      radial-gradient(60rem 36rem at 70% 110%, var(--glow-pink), transparent 65%),
+      var(--bg);
   }
   body {
     font-size: 17px;
@@ -156,7 +244,7 @@
     padding-left: 1.5rem;
   }
   .prose-content strong {
-    font-weight: 650;
+    font-weight: 600;
   }
   .prose-content a {
     color: var(--accent);

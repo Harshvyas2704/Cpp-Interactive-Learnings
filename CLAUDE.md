@@ -41,8 +41,8 @@ Build me an interactive C++ learning website from the file CPP-Learning-Plan.md 
 ## Design
 
 - Clean and readable for long study sessions. Light and dark mode that follow the system setting.
-- Body text 16 to 17px, line length under about 75 characters, code font JetBrains Mono.
-- One accent color. No emoji icons, no gradients.
+- Body text 16 to 17px, line length under about 75 characters. Body font Lexend (self-hosted from src/assets/fonts), code font JetBrains Mono.
+- One accent color. No emoji icons. A soft neon gradient glow (cyan, violet, pink) on the page background and progress bars only; reading surfaces stay calm.
 - Works well at 375px wide, with no sideways scrolling on the page (code blocks scroll on their own).
 - Accessible: buttons at least 44px tall, visible focus states, quiz options usable by keyboard.
 
