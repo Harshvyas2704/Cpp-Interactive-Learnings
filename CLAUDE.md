@@ -8,8 +8,8 @@ Build me an interactive C++ learning website from the file CPP-Learning-Plan.md 
 
 ## Stack
 
-- Next.js (App Router) + TypeScript + Tailwind CSS.
-- Static site: every topic page is generated at build time. No database, no backend, no login.
+- Vite + React + TypeScript + Tailwind CSS, with React Router (changed from Next.js at my request).
+- Static single-page app: the .md is parsed at build time by a Vite plugin and baked into the bundle. No database, no backend, no login.
 - Syntax highlighting with Shiki at build time (cpp, js, bash, cmake, text).
 - Progress is stored in localStorage, wrapped in try/catch so the app still works without it.
 
